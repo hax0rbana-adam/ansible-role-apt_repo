@@ -1,3 +1,7 @@
+- name: Skip this role unless activated
+  ansible.builtin.meta: end_role
+  when: not (apt_repo_activated | default(true) | bool)
+
 - name: Checking to see if the PGP key is already present
   when: apt_repo_has_key | bool
   ansible.builtin.stat:

@@ -1,3 +1,5 @@
+# This allows effectively skipping this role for one host by setting a host_var
+apt_repo_activated: true
 # Your key filename should end in .asc if armored, and .gpg if not
 apt_repo_key_filename: hax0rbana.gpg
 apt_repo_key_url: https://repo.hax0rbana.org/debs/KEY.gpg
