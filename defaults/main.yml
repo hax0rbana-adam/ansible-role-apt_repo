@@ -1,7 +1,19 @@
 # This allows effectively skipping this role for one host by setting a host_var
 apt_repo_activated: true
-# Your key filename should end in .asc if armored, and .gpg if not
+
+# The key filename which will appear in the apt source. Your key filename should
+# end in .asc if armored, and .gpg if not.
 apt_repo_key_filename: hax0rbana.gpg
+
+# Sometimes you want to download a key to a temporary filename and then dearmor
+# it. This is usually done to perfectly match an apt source which was installed
+# by an apt package. This temp filename is only used when dearmoring is enabled
+apt_repo_key_temp_filename: "{{ apt_repo_key_filename }}"
+
+# By default, we only dearmor the key if the temp filename ends with .asc and
+# the final filename ends with .gpg.
+apt_repo_gpg_dearmor: "{{ apt_repo_key_filename.endswith('.gpg') and apt_repo_key_temp_filename.endswith('.asc') }}"
+
 apt_repo_key_url: https://repo.hax0rbana.org/debs/KEY.gpg
 apt_repo_key_checksum: sha256:72b6a66ad3b1f20b008aa3867b6f7288cf42166e03d012d8b8fb96d8fd869fef
 apt_repo_url: https://repo.hax0rbana.org/debian
